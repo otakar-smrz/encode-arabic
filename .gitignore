@@ -1,0 +1,7 @@
+dist-newstyle/
+Perl/Encode/Build
+Perl/Encode/_build/
+Perl/Encode/blib/
+Perl/Encode/MYMETA.*
+*.egg-info/
+Python/Encode/build/

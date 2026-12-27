@@ -1,0 +1,16 @@
+# The only file an administrator needs. See INSTALL.md.
+services:
+  encode-arabic:
+    image: ghcr.io/otakar-smrz/encode-arabic:${VERSION:-latest}
+    restart: unless-stopped
+    ports:
+      - "${BIND:-127.0.0.1:8081}:8080"
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    pids_limit: 200
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }

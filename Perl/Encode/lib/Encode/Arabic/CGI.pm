@@ -8,7 +8,7 @@ our $VERSION = '14.3';
 
 use strict;
 
-use base 'CGI::Application::FastCGI';
+use base 'CGI::Application';
 
 use CGI::Fast ':standard';
 
@@ -21,6 +21,8 @@ use Encode::Arabic::Buckwalter ':xml';
 
 
 our $session;
+
+our $assets = '/encode';     # URL path of encode.css, encode.js, encode.png
 
 our %enc_hash = ( 'ArabTeX',                 'ArabTeX',
                   'Buckwalter',              'Buckwalter',
@@ -64,15 +66,27 @@ sub cgiapp_prerun {
     $session++;
 }
 
-# use base 'CGI::Application::FastCGI';
-
 sub run {
+
     my $self = shift;
-    my $request = FCGI::Request();
-    $self->fastcgi($request);
-    while ($request->Accept >= 0) {
-        $self->reset_query;
-        $self->CGI::Application::run;
+
+    while (my $query = CGI::Fast->new()) {
+
+        # unknown encoding names would terminate the process
+        foreach my $name ('decode', 'encode') {
+
+            my @given = $query->multi_param($name) or next;
+            my @known = grep { exists $enc_hash{$_} } @given;
+
+            next if @known == @given;
+
+            @known ? $query->param($name, @known) : $query->delete($name);
+        }
+
+        $self->query($query);
+
+        $self->SUPER::run();
+
         last if $self->reinit();
     }
 }
@@ -109,8 +123,8 @@ sub display_header ($) {
     $q->charset('utf-8');
 
     $r .= $q->start_html(-title  => "Encode Arabic Online Interface", '-encoding' => $q->charset(),
-                         -style  => {-src => 'http://quest.ms.mff.cuni.cz/encode/encode.css', '-type' => 'text/css'},
-                         -script => {-src => 'http://quest.ms.mff.cuni.cz/encode/encode.js', -type => 'text/javascript'});
+                         -style  => {-src => "$assets/encode.css", '-type' => 'text/css'},
+                         -script => {-src => "$assets/encode.js", -type => 'text/javascript'});
 
     return $r;
 }
@@ -123,7 +137,7 @@ sub display_headline ($) {
 
     $r .= $q->a({'href' => 'http://sourceforge.net/projects/encode-arabic/'},
                 $q->img({-border => '0',
-                         -src => 'http://quest.ms.mff.cuni.cz/encode/encode.png',
+                         -src => "$assets/encode.png",
                          -alt => 'Encode Arabic',
                          -style => 'background-color: #FFFFFF; float: left; margin: 0px 8px 0px 0px; height: 50px'}));
 

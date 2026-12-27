@@ -1,0 +1,70 @@
+haskell	arabtex	utf-8	iqra' ad-darsa al-'awwala	اِقرَأ الدَّرسَ الأَوَّلَ
+perl	arabtex	utf-8	iqra' ad-darsa al-'awwala	اِقرَأ اَلدَّرسَ الأَوَّلَ
+haskell	arabtex	buckwalter	iqra' ad-darsa al-'awwala	AiqraO Ald~arsa AlOaw~ala
+perl	arabtex	buckwalter	iqra' ad-darsa al-'awwala	Aiqra> Aald~arsa Al>aw~ala
+haskell	arabtex	habash	iqra' ad-darsa al-'awwala	AiqraÂ Ald~arsa AlÂaw~ala
+perl	arabtex	habash	iqra' ad-darsa al-'awwala	AiqraÂ Aald~arsa AlÂaw~ala
+haskell	arabtex	parkinson	iqra' ad-darsa al-'awwala	AiqraL Ald~arsa AlLaw~ala
+perl	arabtex	parkinson	iqra' ad-darsa al-'awwala	AiqraL Aald~arsa AlLaw~ala
+haskell	zdmg	utf-8	iqra' ad-darsa al-'awwala	iqraʾ ad-darsa ʼl-ʾawwala
+perl	zdmg	utf-8	iqra' ad-darsa al-'awwala	iqraʾ ad-darsa ʼl-ʾawwala
+haskell	arabtex	utf-8	\cap al-waqtu al-'Ana	اَلوَقتُ الآنَ
+perl	arabtex	utf-8	\cap al-waqtu al-'Ana	اَلوَقتُ الآنَ
+haskell	arabtex	buckwalter	\cap al-waqtu al-'Ana	Aalwaqtu Al|na
+perl	arabtex	buckwalter	\cap al-waqtu al-'Ana	Aalwaqtu Al|na
+haskell	arabtex	habash	\cap al-waqtu al-'Ana	Aalwaqtu AlĀna
+perl	arabtex	habash	\cap al-waqtu al-'Ana	Aalwaqtu AlĀna
+haskell	arabtex	parkinson	\cap al-waqtu al-'Ana	Aalwaqtu AlMna
+perl	arabtex	parkinson	\cap al-waqtu al-'Ana	Aalwaqtu AlMna
+haskell	zdmg	utf-8	\cap al-waqtu al-'Ana	Al-waqtu ʼl-ʾāna
+perl	zdmg	utf-8	\cap al-waqtu al-'Ana	Al-waqtu ʼl-ʾāna
+haskell	arabtex	utf-8	kitAbuN mu'minUna _dahaba	كِتَابٌ مُؤمِنُونَ ذَهَبَ
+perl	arabtex	utf-8	kitAbuN mu'minUna _dahaba	كِتَابٌ مُؤمِنُونَ ذَهَبَ
+haskell	arabtex	buckwalter	kitAbuN mu'minUna _dahaba	kitaAbN muWminuwna *ahaba
+perl	arabtex	buckwalter	kitAbuN mu'minUna _dahaba	kitaAbN mu&minuwna *ahaba
+haskell	arabtex	habash	kitAbuN mu'minUna _dahaba	kitaAbũ muŵminuwna ðahaba
+perl	arabtex	habash	kitAbuN mu'minUna _dahaba	kitaAbũ muŵminuwna ðahaba
+haskell	arabtex	parkinson	kitAbuN mu'minUna _dahaba	kitaAbU muWminuwna vahaba
+perl	arabtex	parkinson	kitAbuN mu'minUna _dahaba	kitaAbU muWminuwna vahaba
+haskell	zdmg	utf-8	kitAbuN mu'minUna _dahaba	kitābun muʾminūna ḏahaba
+perl	zdmg	utf-8	kitAbuN mu'minUna _dahaba	kitābun muʾminūna ḏahaba
+haskell	arabtex	utf-8	madrasaTuN ^gamIlaTuN	مَدرَسَةٌ جَمِيلَةٌ
+perl	arabtex	utf-8	madrasaTuN ^gamIlaTuN	مَدرَسَةٌ جَمِيلَةٌ
+haskell	arabtex	buckwalter	madrasaTuN ^gamIlaTuN	madrasapN jamiylapN
+perl	arabtex	buckwalter	madrasaTuN ^gamIlaTuN	madrasapN jamiylapN
+haskell	arabtex	habash	madrasaTuN ^gamIlaTuN	madrasaħũ jamiylaħũ
+perl	arabtex	habash	madrasaTuN ^gamIlaTuN	madrasaħũ jamiylaħũ
+haskell	arabtex	parkinson	madrasaTuN ^gamIlaTuN	madrasaQU jamiylaQU
+perl	arabtex	parkinson	madrasaTuN ^gamIlaTuN	madrasaQU jamiylaQU
+haskell	zdmg	utf-8	madrasaTuN ^gamIlaTuN	madrasatun ǧamīlatun
+perl	zdmg	utf-8	madrasaTuN ^gamIlaTuN	madrasatun ǧamīlatun
+haskell	arabtex	utf-8	'ah"laN wa-sah"laN	أَهْلًا وَسَهْلًا
+perl	arabtex	utf-8	'ah"laN wa-sah"laN	أَهْلًا وَسَهْلًا
+haskell	arabtex	buckwalter	'ah"laN wa-sah"laN	OaholFA wasaholFA
+perl	arabtex	buckwalter	'ah"laN wa-sah"laN	>aholFA wasaholFA
+haskell	arabtex	habash	'ah"laN wa-sah"laN	Âah·lãA wasah·lãA
+perl	arabtex	habash	'ah"laN wa-sah"laN	Âah·lãA wasah·lãA
+haskell	arabtex	parkinson	'ah"laN wa-sah"laN	LaholNA wasaholNA
+perl	arabtex	parkinson	'ah"laN wa-sah"laN	LaholNA wasaholNA
+haskell	zdmg	utf-8	'ah"laN wa-sah"laN	ʾahlan wa-sahlan
+perl	zdmg	utf-8	'ah"laN wa-sah"laN	ʾahlan wa-sahlan
+haskell	arabtex	utf-8	\cap iqra' h_a_dA an-na.s.sa bi-intibAhiN	اِقرَأ هٰذَا النَّصَّ بِانتِبَاهٍ
+perl	arabtex	utf-8	\cap iqra' h_a_dA an-na.s.sa bi-intibAhiN	اِقرَأ هٰذَا النَّصَّ بِانتِبَاهٍ
+haskell	arabtex	buckwalter	\cap iqra' h_a_dA an-na.s.sa bi-intibAhiN	AiqraO h`*aA Aln~aS~a biAntibaAhK
+perl	arabtex	buckwalter	\cap iqra' h_a_dA an-na.s.sa bi-intibAhiN	Aiqra> h`*aA Aln~aS~a biAntibaAhK
+haskell	arabtex	habash	\cap iqra' h_a_dA an-na.s.sa bi-intibAhiN	AiqraÂ háðaA Aln~aS~a biAntibaAhĩ
+perl	arabtex	habash	\cap iqra' h_a_dA an-na.s.sa bi-intibAhiN	AiqraÂ háðaA Aln~aS~a biAntibaAhĩ
+haskell	arabtex	parkinson	\cap iqra' h_a_dA an-na.s.sa bi-intibAhiN	AiqraL hRvaA Aln~aS~a biAntibaAhI
+perl	arabtex	parkinson	\cap iqra' h_a_dA an-na.s.sa bi-intibAhiN	AiqraL hRvaA Aln~aS~a biAntibaAhI
+haskell	zdmg	utf-8	\cap iqra' h_a_dA an-na.s.sa bi-intibAhiN	Iqraʾ hāḏā ʼn-naṣṣa bi-ʼntibāhin
+perl	zdmg	utf-8	\cap iqra' h_a_dA an-na.s.sa bi-intibAhiN	Iqraʾ hāḏā ʼn-naṣṣa bi-ʼntibāhin
+haskell	arabtex	utf-8	li-al-laylaTayni yusAwI li-llaylatayni	لِلَّيلَتَينِ يُسَاوِي لِلَّيلَتَينِ
+perl	arabtex	utf-8	li-al-laylaTayni yusAwI li-llaylatayni	لِلَّيلَتَينِ يُسَاوِي لِلَّيلَتَينِ
+haskell	arabtex	buckwalter	li-al-laylaTayni yusAwI li-llaylatayni	lil~aylatayni yusaAwiy lil~aylatayni
+perl	arabtex	buckwalter	li-al-laylaTayni yusAwI li-llaylatayni	lil~aylatayni yusaAwiy lil~aylatayni
+haskell	arabtex	habash	li-al-laylaTayni yusAwI li-llaylatayni	lil~aylatayni yusaAwiy lil~aylatayni
+perl	arabtex	habash	li-al-laylaTayni yusAwI li-llaylatayni	lil~aylatayni yusaAwiy lil~aylatayni
+haskell	arabtex	parkinson	li-al-laylaTayni yusAwI li-llaylatayni	lil~aylatayni yusaAwiy lil~aylatayni
+perl	arabtex	parkinson	li-al-laylaTayni yusAwI li-llaylatayni	lil~aylatayni yusaAwiy lil~aylatayni
+haskell	zdmg	utf-8	li-al-laylaTayni yusAwI li-llaylatayni	li-ʼl-laylatayni yusāwī li-llaylatayni
+perl	zdmg	utf-8	li-al-laylaTayni yusAwI li-llaylatayni	li-ʼl-laylatayni yusāwī li-llaylatayni
