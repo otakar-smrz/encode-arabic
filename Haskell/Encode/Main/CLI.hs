@@ -13,7 +13,7 @@
 -- "Encode.Arabic" "Encode.Mapper" "Encode.Unicode"
 
 
-module CLI (encodeCommand, decodeCommand, convertCommand, encodingsCommand) where
+module CLI (encodeCommand, decodeCommand, recodeCommand, encodingsCommand) where
 
 
 import Encode
@@ -29,7 +29,7 @@ import Data.Char
 
 -- | Each command is a parser of its arguments, which results in the action to run.
 
-encodeCommand, decodeCommand, convertCommand, encodingsCommand :: Parser (IO ())
+encodeCommand, decodeCommand, recodeCommand, encodingsCommand :: Parser (IO ())
 
 encodeCommand = filterInput <*> (from <$> encoding)
 
@@ -41,7 +41,7 @@ decodeCommand = filterInput <*> (into <$> encoding)
     where into c = encode UTF . decoder c
 
 
-convertCommand = filterInput <*> (both <$> encoding <*> encoding)
+recodeCommand = filterInput <*> (both <$> encoding <*> encoding)
 
     where both c d = encoder d . decoder c
 

@@ -20,13 +20,13 @@ The program is `encode-arabic`, with sub-commands:
 
     encode-arabic decode tex                < notation.txt      # to UTF-8
     encode-arabic encode buckwalter         < utf8.txt          # from UTF-8
-    encode-arabic convert tex buckwalter    < notation.txt
+    encode-arabic recode tex buckwalter     < notation.txt
     encode-arabic encodings
     encode-arabic encode --help
 
 Short names are a convenience. `encode` and `decode`, used in the notebooks and by the Python interface, are aliases of `encode-arabic encode` and `encode-arabic decode`. An alias is an entry point in [Main/Main.hs](Main/Main.hs) that fills in the sub-command, or other arguments:
 
-    tex2tim = alias ["convert", "tex", "tim"]
+    tex2tim = alias ["recode", "tex", "tim"]
 
 together with an executable in [Encode.cabal](Encode.cabal):
 
