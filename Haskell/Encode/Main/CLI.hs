@@ -1,10 +1,10 @@
 -- |
 --
 -- Module      :  CLI
--- Copyright   :  Otakar Smrz 2005-2016
+-- Copyright   :  Otakar Smrz 2005-2026
 -- License     :  GPL
 --
--- Maintainer  :  otakar-smrz users.sf.net
+-- Maintainer  :  https://github.com/otakar-smrz
 -- Stability   :  provisional
 -- Portability :  portable
 --

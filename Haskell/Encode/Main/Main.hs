@@ -1,10 +1,10 @@
 -- |
 --
 -- Module      :  Main
--- Copyright   :  Otakar Smrz 2005-2016
+-- Copyright   :  Otakar Smrz 2005-2026
 -- License     :  GPL
 --
--- Maintainer  :  otakar-smrz users.sf.net
+-- Maintainer  :  https://github.com/otakar-smrz
 -- Stability   :  provisional
 -- Portability :  portable
 --
@@ -78,6 +78,6 @@ versionOption = infoOption ("Encode Arabic " ++ showPretty version ++ "\n" ++ co
 
 copyleft :: String
 
-copyleft = "Encode Arabic (C) 2016-2005 Otakar Smrz, GNU General Public License, "
+copyleft = "Encode Arabic (C) 2026-2005 Otakar Smrz, GNU General Public License, "
 
            ++ "https://github.com/otakar-smrz/encode-arabic"
