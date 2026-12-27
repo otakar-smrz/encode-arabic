@@ -8,79 +8,69 @@
 -- Stability   :  provisional
 -- Portability :  portable
 --
+-- The sub-commands that convert standard input to standard output.
+--
 -- "Encode.Arabic" "Encode.Mapper" "Encode.Unicode"
 
 
--- | The programs @encode@ and @decode@. Encode.cabal selects their entry points
---   with @-main-is CLI.encodeMain@ and @-main-is CLI.decodeMain@.
-
-module CLI (encodeMain, decodeMain) where
+module CLI (encodeCommand, decodeCommand, convertCommand, encodingsCommand) where
 
 
 import Encode
 import Encode.Arabic
 import Encode.Unicode
 
-import System.Environment
-import System.Console.GetOpt
+import Options.Applicative
+
 import System.IO
 
 import Data.Char
-import Data.List
-
-import Encode.Version
 
 
-data Opts = DisplayUsage | PrintVersion | LineOriented |
+-- | Each command is a parser of its arguments, which results in the action to run.
 
-            Prefix String | Suffix String
+encodeCommand, decodeCommand, convertCommand, encodingsCommand :: Parser (IO ())
 
-    deriving (Eq, Ord)
+encodeCommand = filterInput <*> (from <$> encoding)
 
-
-options :: [OptDescr Opts]
-
-options = [ Option ['h'] ["help"]       (NoArg  DisplayUsage)
-                                                "show usage information",
-
-            Option ['l'] ["lines"]      (NoArg  LineOriented)
-                                                "use line-oriented mode",
-
-            Option ['p'] ["prefix"]     (ReqArg Prefix "text")
-                                                "prefix input with text",
-
-            Option ['s'] ["suffix"]     (ReqArg Suffix "text")
-                                                "suffix input with text",
-
-            Option ['v'] ["version"]    (NoArg  PrintVersion)
-                                                "show program's version" ]
+    where from c = encoder c . decode UTF
 
 
-copyleft = unlines ["Encode Arabic (C) 2016-2005 Otakar Smrz",
-                    "GNU General Public License http://www.gnu.org/licenses/"]
+decodeCommand = filterInput <*> (into <$> encoding)
 
-synopsis program =
-
-           unlines [copyleft,
-                    "           http://github.com/otakar-smrz/encode-arabic/",
-                    "                           http://encode-arabic.sf.net/",
-                    "                             <otakar-smrz users.sf.net>",
-                    "",
-                    program ++ " [--OPTIONS] [ENCODING]"]
+    where into c = encode UTF . decoder c
 
 
-encodeMain, decodeMain :: IO ()
+convertCommand = filterInput <*> (both <$> encoding <*> encoding)
 
-encodeMain = program "encode" (\ c -> encoder c . decode UTF)
-
-decodeMain = program "decode" (\ c -> encode UTF . decoder c)
+    where both c d = encoder d . decoder c
 
 
-program :: String -> (Codec -> String -> String) -> IO ()
+encodingsCommand = pure (mapM_ (putStrLn . fst) codecs)
 
-program name convert = do
 
-            args <- getArgs
+encoding :: Parser Codec
+
+encoding = argument (eitherReader find) (metavar "ENCODING" <> value (bytes UTF) <> completeWith (map fst codecs))
+
+    where find name = maybe (Left (unknown name)) Right (lookup (map toLower name) codecs)
+
+          unknown name = "unknown encoding '" ++ name ++ "', see: encode-arabic encodings"
+
+
+-- | The options shared by the conversions, and what they do with the conversion function.
+
+filterInput :: Parser ((String -> String) -> IO ())
+
+filterInput = run
+
+    <$> switch    (long "lines"  <> short 'l' <> help "use line-oriented mode")
+
+    <*> strOption (long "prefix" <> short 'p' <> help "prefix input with text" <> metavar "text" <> value "")
+
+    <*> strOption (long "suffix" <> short 's' <> help "suffix input with text" <> metavar "text" <> value "")
+
+    where run byLines prefix suffix convert = do
 
             hSetBinaryMode stdin  True
             hSetBinaryMode stdout True
@@ -88,30 +78,9 @@ program name convert = do
             hSetBuffering stdin  LineBuffering
             hSetBuffering stdout LineBuffering
 
-            let (opts, nons, errs) = getOpt Permute options args
+            let whole = convert . (prefix ++) . (++ suffix)
 
-                usage = usageInfo (synopsis name) options
-
-                run whole opts = interact (whole (convert (codec (concat (take 1 nons))) . affix opts))
-
-            if null errs then case (sort . nub) opts of
-
-                DisplayUsage : _    ->  hPutStr stdout usage
-                PrintVersion : _    ->  hPutStr stdout (unlines [copyleft,
-                                                        unwords ["Encode Arabic",
-                                                                 showPretty version]])
-                LineOriented : opts ->  run (\ f -> unlines . map f . lines) opts
-                opts                ->  run id opts
-
-                         else           hPutStr stderr usage
-
-
-affix :: [Opts] -> String -> String
-
-affix opts = case opts of   [Prefix p]              ->  (p ++)
-                            [Prefix p, Suffix s]    ->  (p ++) . (++ s)
-                            [Suffix s]              ->  (++ s)
-                            _                       ->  id
+            interact (if byLines then unlines . map whole . lines else whole)
 
 
 -- | How to write and read one encoding, given as a string of its characters or bytes.
@@ -134,16 +103,15 @@ bytes :: Encoding e => e -> Codec
 bytes e = Codec (encode e) (decode e)
 
 
--- | Finds an encoding by its name in any letter case. Unknown names mean UTF-8.
-
-codec :: String -> Codec
-
-codec name = maybe (bytes UTF) id (lookup (map toLower name) codecs)
-
+-- | The encodings by their names, which are accepted in any letter case.
 
 codecs :: [(String, Codec)]
 
-codecs = [  ("arabtex",         notation ArabTeX),
+codecs = [  ("utf-8",           bytes UTF),
+            ("utf8",            bytes UTF),
+            ("utf",             bytes UTF),
+
+            ("arabtex",         notation ArabTeX),
             ("lagally",         notation Lagally),
             ("tex",             notation TeX),
 

@@ -3,15 +3,16 @@
 
 FROM ubuntu:24.04 AS build
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-        ghc cabal-install libghc-mtl-dev
+        ghc cabal-install libghc-mtl-dev libghc-optparse-applicative-dev
 WORKDIR /src
 COPY Haskell/Encode Haskell/Encode
 ENV CABAL_CONFIG=/etc/cabal-none
 RUN cd Haskell/Encode \
  && mkdir -p /out && touch /etc/cabal-none \
- && cabal build --offline exe:encode exe:decode \
- && cp "$(cabal list-bin --offline exe:encode)" "$(cabal list-bin --offline exe:decode)" /out/ \
- && strip /out/*
+ && cabal build --offline exe:encode-arabic \
+ && cp "$(cabal list-bin --offline exe:encode-arabic)" /out/ \
+ && strip /out/* \
+ && install -m 755 aliases/* /out/
 
 FROM ubuntu:24.04 AS runtime
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
