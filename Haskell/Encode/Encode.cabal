@@ -102,11 +102,13 @@ library
 executable encode
     import:             shared
     build-depends:      Encode
-    main-is:            EncodeMain.hs
     hs-source-dirs:     Main
+    main-is:            CLI.hs
+    ghc-options:        -main-is CLI.encodeMain
 
 executable decode
     import:             shared
     build-depends:      Encode
-    main-is:            DecodeMain.hs
     hs-source-dirs:     Main
+    main-is:            CLI.hs
+    ghc-options:        -main-is CLI.decodeMain

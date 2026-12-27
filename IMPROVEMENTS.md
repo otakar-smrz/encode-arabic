@@ -10,7 +10,8 @@ output; a change that affects it should be deliberate and released under a new v
    Decide which is the reference and document the rest.
 2. **The web form ignores some input.** `Encode/Arabic/CGI.pm` has `$q->param('text') != /^\s*$/`, a numeric comparison,
    where `!~` was meant. Submitting `1` shows the example instead.
-3. `encode zdmg` stops with "not implemented" in Haskell. It could be reported as an unsupported direction.
+3. The Haskell `encode` cannot write the ArabTeX and ZDMG notations (`arabtex`, `lagally`, `tex`, `zdmg` and their
+   variants), only `decode` can read them. It stops with an error, and could report an unsupported direction instead.
 4. In the test suite, 16 Perl tests marked TODO now pass and could become regular tests.
 
 ## Web interface
