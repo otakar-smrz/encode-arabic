@@ -11,6 +11,11 @@ my $build = Module::Build->new(
     requires            => {
                                'perl'          => 5.008,
                            },
+    recommends          => {    # only for the web interface, Encode::Arabic::CGI
+                               'CGI'              => 0,
+                               'CGI::Application' => 0,
+                               'CGI::Fast'        => 0,
+                           },
     configure_requires  => {
                                'Module::Build' => 0.38,
                            },
