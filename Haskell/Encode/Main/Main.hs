@@ -8,7 +8,7 @@
 -- Stability   :  provisional
 -- Portability :  portable
 --
--- The program @encode-arabic@, which only selects the sub-command to run.
+-- The program @encode-arabic@, which only selects the sub-command to run, and its aliases.
 
 
 module Main where
@@ -22,10 +22,31 @@ import Options.Applicative
 
 import Control.Monad
 
+import System.Environment
+
 
 main :: IO ()
 
 main = join (customExecParser (prefs (disambiguate <> showHelpOnEmpty)) (describe (commands <**> helper) copyleft))
+
+
+-- | Aliases are entry points with some arguments given in advance. Each is an executable
+--   in Encode.cabal, which selects its entry point by @-main-is@.
+
+encode, decode :: IO ()
+
+encode = alias ["encode"]
+
+decode = alias ["decode"]
+
+
+alias :: [String] -> IO ()
+
+alias given = do
+
+    args <- getArgs
+
+    withProgName "encode-arabic" (withArgs (given ++ args) main)
 
 
 commands :: Parser (IO ())

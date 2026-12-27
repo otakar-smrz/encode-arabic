@@ -9,10 +9,9 @@ COPY Haskell/Encode Haskell/Encode
 ENV CABAL_CONFIG=/etc/cabal-none
 RUN cd Haskell/Encode \
  && mkdir -p /out && touch /etc/cabal-none \
- && cabal build --offline exe:encode-arabic \
- && cp "$(cabal list-bin --offline exe:encode-arabic)" /out/ \
- && strip /out/* \
- && install -m 755 aliases/* /out/
+ && cabal build --offline exes \
+ && for x in encode-arabic encode decode; do cp "$(cabal list-bin --offline exe:$x)" /out/; done \
+ && strip /out/*
 
 FROM ubuntu:24.04 AS runtime
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
