@@ -57,7 +57,7 @@ commands = hsubparser $
 
     add "decode"    decodeCommand       "Read the given encoding and write UTF-8 text" <>
 
-    add "recode"    recodeCommand      "Read the first encoding and write the second" <>
+    add "recode"    recodeCommand       "Read the first encoding and write the second" <>
 
     add "encodings" encodingsCommand    "List the names of the encodings"
 

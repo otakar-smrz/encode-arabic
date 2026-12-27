@@ -8,7 +8,7 @@
 -- Stability   :  provisional
 -- Portability :  portable
 --
--- The sub-commands that convert standard input to standard output.
+-- The sub-commands that recode standard input to standard output.
 --
 -- "Encode.Arabic" "Encode.Mapper" "Encode.Unicode"
 
@@ -70,7 +70,7 @@ filterInput = run
 
     <*> strOption (long "suffix" <> short 's' <> help "suffix input with text" <> metavar "text" <> value "")
 
-    where run byLines prefix suffix convert = do
+    where run byLines prefix suffix recode = do
 
             hSetBinaryMode stdin  True
             hSetBinaryMode stdout True
@@ -78,7 +78,7 @@ filterInput = run
             hSetBuffering stdin  LineBuffering
             hSetBuffering stdout LineBuffering
 
-            let whole = convert . (prefix ++) . (++ suffix)
+            let whole = recode . (prefix ++) . (++ suffix)
 
             interact (if byLines then unlines . map whole . lines else whole)
 
