@@ -26,7 +26,7 @@ jobs:
           curl -fsS --data-urlencode "text=iqra'" -d 'decode=ArabTeX' \
             http://127.0.0.1:8081/cgi-bin/encode/index.fcgi | grep -q AiqraO
           for variant in servant scotty; do
-            curl -fsS "http://127.0.0.1:8081/encode/$variant/api/v1/recode/tex/tim?text=iqra'" | grep -q AiqraO
+            curl -fsS "http://127.0.0.1:8081/encode/$variant/api/recode/tex/tim?text=iqra'" | grep -q AiqraO
           done
       - name: Publish
         if: github.event_name != 'pull_request'

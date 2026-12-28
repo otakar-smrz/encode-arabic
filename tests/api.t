@@ -46,7 +46,7 @@ my @readable = qw(arabtex lagally tex zdmg arabtex_zdmg);
 
 for my $variant ('servant', 'scotty') {
 
-    my $api = "$variant/api/v1";
+    my $api = "$variant/api";
 
     for my $name (@both, @readable, @bytes) {
         my $given = $bytes{$name} ? "\xC7\xE1 abc" : $notation;
@@ -72,7 +72,7 @@ for my $variant ('servant', 'scotty') {
     is_deeply [(get("$api/decode/tex?text="))[1]], [{ status => 200, result => '' }], "$variant empty text";
     is_deeply [(get("$api/encodings"))[1]], [{ status => 200, result => [split /\n/, cli('', 'encodings')] }],
         "$variant encodings";
-    is_deeply [(get("$api$_"))[1]], [(get('servant/api/v1'))[1]], "$variant overview '$_'" for '', '/';
+    is_deeply [(get("$api$_"))[1]], [(get('servant/api'))[1]], "$variant overview '$_'" for '', '/';
 
     my %wrong = ('decode/tex' => 400, 'decode/nothing?text=a' => 400, 'encode/tex?text=a' => 400, 'decode/cp1256?text=%D8%A7' => 400,
                  'recode/tex?text=a' => 404, 'nothing' => 404, '../../' => 404);
@@ -83,7 +83,7 @@ for my $variant ('servant', 'scotty') {
     }
 }
 
-is_deeply [(get("servant/api/v1/$_"))[0, 1]], [(get("scotty/api/v1/$_"))[0, 1]], "the same answer: $_"
+is_deeply [(get("servant/api/$_"))[0, 1]], [(get("scotty/api/$_"))[0, 1]], "the same answer: $_"
     for 'decode/tex', 'decode/nothing?text=a', 'encode/tex?text=a', 'decode/cp1256?text=%D8%A7', 'nothing', 'decode/tim?text=%FF%C7';
 
 done_testing;

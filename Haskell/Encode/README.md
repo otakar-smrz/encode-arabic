@@ -46,10 +46,10 @@ together with an executable in [Encode.cabal](Encode.cabal):
 
 [Main/API.hs](Main/API.hs) contains it twice, for comparison: with [Servant](https://docs.servant.dev) and with [Scotty](https://hackage.haskell.org/package/scotty). Both give the same results, only under different prefixes:
 
-    curl 'http://127.0.0.1:3000/servant/api/v1/recode/tex/tim?text=kitAbuN'
-    curl 'http://127.0.0.1:3000/scotty/api/v1/recode/tex/tim?text=kitAbuN'
+    curl 'http://127.0.0.1:3000/servant/api/recode/tex/tim?text=kitAbuN'
+    curl 'http://127.0.0.1:3000/scotty/api/recode/tex/tim?text=kitAbuN'
 
-| Address, after `/servant/api/v1` or `/scotty/api/v1` | Result |
+| Address, after `/servant/api` or `/scotty/api` | Result |
 |---|---|
 | `/` | the list of these addresses |
 | `/encodings` | the names of the encodings |

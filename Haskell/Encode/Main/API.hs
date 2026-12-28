@@ -14,8 +14,8 @@
 --
 -- > encode-arabic-server --port 3000
 --
--- > curl 'http://127.0.0.1:3000/servant/api/v1/recode/tex/tim?text=kitAbuN'
--- > curl 'http://127.0.0.1:3000/scotty/api/v1/recode/tex/tim?text=kitAbuN'
+-- > curl 'http://127.0.0.1:3000/servant/api/recode/tex/tim?text=kitAbuN'
+-- > curl 'http://127.0.0.1:3000/scotty/api/recode/tex/tim?text=kitAbuN'
 
 
 module API (main) where
@@ -147,7 +147,7 @@ failure s = responseLBS s [(hContentType, "application/json;charset=utf-8")] . D
 
 overview :: Value
 
-overview = object ["api/v1" .= object [
+overview = object ["api" .= object [
 
     "encodings"             .= ("List the names of the encodings"                               :: Text),
     "encode/:to?text="      .= ("Write text in the given encoding"                              :: Text),
@@ -159,15 +159,15 @@ overview = object ["api/v1" .= object [
 -- * Servant: the interface is a type, and the handlers are functions that must agree with it
 
 
-type Routes = "api" :> "v1" :> (    Get '[JSON] Value
+type Routes = "api" :> (      Get '[JSON] Value
 
-                            :<|>    "encodings" :> Get '[JSON] Value
+                    :<|>    "encodings" :> Get '[JSON] Value
 
-                            :<|>    "encode" :> Capture "to" Codec                             :> Convert
+                    :<|>    "encode" :> Capture "to" Codec                             :> Convert
 
-                            :<|>    "decode" :> Capture "from" Codec                           :> Convert
+                    :<|>    "decode" :> Capture "from" Codec                           :> Convert
 
-                            :<|>    "recode" :> Capture "from" Codec :> Capture "to" Codec     :> Convert )
+                    :<|>    "recode" :> Capture "from" Codec :> Capture "to" Codec     :> Convert )
 
 
 type Convert = QueryParam' '[Required, Strict] "text" Text
@@ -214,21 +214,21 @@ scotty :: IO Application
 
 scotty = Scotty.scottyApp $ do
 
-    Scotty.get "/api/v1" $ Scotty.json overview
+    Scotty.get "/api" $ Scotty.json overview
 
-    Scotty.get "/api/v1/encodings" $ Scotty.json (success (map fst codecs))
+    Scotty.get "/api/encodings" $ Scotty.json (success (map fst codecs))
 
-    Scotty.get "/api/v1/encode/:to" $ do
+    Scotty.get "/api/encode/:to" $ do
 
         to <- codec "to"
         answer utf8 to
 
-    Scotty.get "/api/v1/decode/:from" $ do
+    Scotty.get "/api/decode/:from" $ do
 
         from <- codec "from"
         answer from utf8
 
-    Scotty.get "/api/v1/recode/:from/:to" $ do
+    Scotty.get "/api/recode/:from/:to" $ do
 
         from <- codec "from"
         to <- codec "to"
