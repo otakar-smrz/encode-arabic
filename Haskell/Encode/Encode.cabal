@@ -1,12 +1,12 @@
 cabal-version:      2.4
 name:               Encode
-version:            1.3.9
-license:            GPL-3.0-only
+version:            1.4.0
+license:            GPL-3.0-or-later
 license-file:       LICENSE
 extra-source-files: README.md, README.ipynb
-copyright:          2016
+copyright:          2005-2026 Otakar Smrz
 author:             Otakar Smrz
-maintainer:         otakar-smrz users.sf.net
+maintainer:         https://github.com/otakar-smrz
 homepage:           https://github.com/otakar-smrz/encode-arabic
 bug-reports:        https://github.com/otakar-smrz/encode-arabic/issues
 category:           Text, Codec
@@ -99,14 +99,24 @@ library
                         PureFP.Parsers.Stream,
                         PureFP.Parsers.Trie
 
-executable encode
+common program
     import:             shared
-    build-depends:      Encode
-    main-is:            EncodeMain.hs
+    build-depends:      Encode, optparse-applicative >= 0.16 && < 1
     hs-source-dirs:     Main
+    other-modules:      CLI
+
+executable encode-arabic
+    import:             program
+    main-is:            Main.hs
+
+-- aliases, see Main/Main.hs
+
+executable encode
+    import:             program
+    main-is:            Main.hs
+    ghc-options:        -main-is Main.encode
 
 executable decode
-    import:             shared
-    build-depends:      Encode
-    main-is:            DecodeMain.hs
-    hs-source-dirs:     Main
+    import:             program
+    main-is:            Main.hs
+    ghc-options:        -main-is Main.decode

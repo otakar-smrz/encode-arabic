@@ -253,7 +253,7 @@ sub recode {
     }
     else {
 
-        if (defined $q->param('text') and $q->param('text') != /^\s*$/) {
+        if (defined $q->param('text') and $q->param('text') !~ /^\s*$/) {
 
             $q->param('text', decode "utf8", $q->param('text'));
             $q->param('decode', @dec_list) unless defined $q->param('decode');

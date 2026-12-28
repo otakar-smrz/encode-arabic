@@ -68,3 +68,61 @@ haskell	arabtex	parkinson	li-al-laylaTayni yusAwI li-llaylatayni	lil~aylatayni y
 perl	arabtex	parkinson	li-al-laylaTayni yusAwI li-llaylatayni	lil~aylatayni yusaAwiy lil~aylatayni
 haskell	zdmg	utf-8	li-al-laylaTayni yusAwI li-llaylatayni	li-ʼl-laylatayni yusāwī li-llaylatayni
 perl	zdmg	utf-8	li-al-laylaTayni yusAwI li-llaylatayni	li-ʼl-laylatayni yusāwī li-llaylatayni
+haskell	utf-8	arabtex	اِقرَأ الدَّرسَ ١٢٣ پ	
+haskell	arabtex	utf-8	kitAbuN \\307\\341	d983d990d8aad98ed8a7d8a8d98c20c7a1
+haskell	utf-8	lagally	اِقرَأ الدَّرسَ ١٢٣ پ	
+haskell	lagally	utf-8	kitAbuN \\307\\341	d983d990d8aad98ed8a7d8a8d98c20c7a1
+haskell	utf-8	tex	اِقرَأ الدَّرسَ ١٢٣ پ	
+haskell	tex	utf-8	kitAbuN \\307\\341	d983d990d8aad98ed8a7d8a8d98c20c7a1
+haskell	utf-8	zdmg	اِقرَأ الدَّرسَ ١٢٣ پ	
+haskell	zdmg	utf-8	kitAbuN \\307\\341	6b697461cc8462756e20c7a1
+haskell	utf-8	arabtex_zdmg	اِقرَأ الدَّرسَ ١٢٣ پ	
+haskell	arabtex_zdmg	utf-8	kitAbuN \\307\\341	6b697461cc8462756e20c7a1
+haskell	utf-8	arabtex-zdmg	اِقرَأ الدَّرسَ ١٢٣ پ	
+haskell	arabtex-zdmg	utf-8	kitAbuN \\307\\341	6b697461cc8462756e20c7a1
+haskell	utf-8	buckwalter	اِقرَأ الدَّرسَ ١٢٣ پ	41697172614f20416c64617e727361203132332050
+haskell	buckwalter	utf-8	kitAbuN \\307\\341	d983d990d8aad8a7d8a8d98fd98c20c7a1
+haskell	utf-8	tim	اِقرَأ الدَّرسَ ١٢٣ پ	41697172614f20416c64617e727361203132332050
+haskell	tim	utf-8	kitAbuN \\307\\341	d983d990d8aad8a7d8a8d98fd98c20c7a1
+haskell	utf-8	parkinson	اِقرَأ الدَّرسَ ١٢٣ پ	41697172614c20416c64617e7273612031323320d9be
+haskell	parkinson	utf-8	kitAbuN \\307\\341	d983d990d8aad8a7d8a8d98fd98b20c7a1
+haskell	utf-8	dil	اِقرَأ الدَّرسَ ١٢٣ پ	41697172614c20416c64617e7273612031323320d9be
+haskell	dil	utf-8	kitAbuN \\307\\341	d983d990d8aad8a7d8a8d98fd98b20c7a1
+haskell	utf-8	habash	اِقرَأ الدَّرسَ ١٢٣ پ	4169717261c38220416c64617e727361203132332070
+haskell	habash	utf-8	kitAbuN \\307\\341	d983d990d8aad8a7d8a8d98f4e20c7a1
+haskell	utf-8	soudi	اِقرَأ الدَّرسَ ١٢٣ پ	4169717261c38220416c64617e727361203132332070
+haskell	soudi	utf-8	kitAbuN \\307\\341	d983d990d8aad8a7d8a8d98f4e20c7a1
+haskell	utf-8	hsb	اِقرَأ الدَّرسَ ١٢٣ پ	4169717261c38220416c64617e727361203132332070
+haskell	hsb	utf-8	kitAbuN \\307\\341	d983d990d8aad8a7d8a8d98f4e20c7a1
+haskell	utf-8	winarabic	اِقرَأ الدَّرسَ ١٢٣ پ	c7f6ded1f3c320c7e1cff3f8d1d3f3206162632081
+haskell	winarabic	utf-8	kitAbuN \\307\\341	6b69744162754e20d8a7d984
+haskell	utf-8	cp1256	اِقرَأ الدَّرسَ ١٢٣ پ	c7f6ded1f3c320c7e1cff3f8d1d3f3206162632081
+haskell	cp1256	utf-8	kitAbuN \\307\\341	6b69744162754e20d8a7d984
+haskell	utf-8	windows_1256	اِقرَأ الدَّرسَ ١٢٣ پ	c7f6ded1f3c320c7e1cff3f8d1d3f3206162632081
+haskell	windows_1256	utf-8	kitAbuN \\307\\341	6b69744162754e20d8a7d984
+haskell	utf-8	windows-1256	اِقرَأ الدَّرسَ ١٢٣ پ	c7f6ded1f3c320c7e1cff3f8d1d3f3206162632081
+haskell	windows-1256	utf-8	kitAbuN \\307\\341	6b69744162754e20d8a7d984
+haskell	utf-8	isoarabic	اِقرَأ الدَّرسَ ١٢٣ پ	c7f0e2d1eec320c7e4cfeef1d1d3ee20616263207e
+haskell	isoarabic	utf-8	kitAbuN \\307\\341	6b69744162754e20d8a7d981
+haskell	utf-8	iso_8859_6	اِقرَأ الدَّرسَ ١٢٣ پ	c7f0e2d1eec320c7e4cfeef1d1d3ee20616263207e
+haskell	iso_8859_6	utf-8	kitAbuN \\307\\341	6b69744162754e20d8a7d981
+haskell	utf-8	iso-8859-6	اِقرَأ الدَّرسَ ١٢٣ پ	c7f0e2d1eec320c7e4cfeef1d1d3ee20616263207e
+haskell	iso-8859-6	utf-8	kitAbuN \\307\\341	6b69744162754e20d8a7d981
+haskell	utf-8	macarabic	اِقرَأ الدَّرسَ ١٢٣ پ	c7f0e2d1eec3a0c7e4cfeef1d1d3eea0b1b2b3a0f3
+haskell	macarabic	utf-8	kitAbuN \\307\\341	6b69744162754eefbfbdd8a7d981
+haskell	utf-8	macfarsi	اِقرَأ الدَّرسَ ١٢٣ پ	c7f0e2d1eec3a0c7e4cfeef1d1d3eea0616263a0f3
+haskell	macfarsi	utf-8	kitAbuN \\307\\341	6b69744162754eefbfbdd8a7d981
+haskell	utf-8	dosarabic	اِقرَأ الدَّرسَ ١٢٣ پ	275042314e232027442f4ef131334e20b1b2b3207e
+haskell	dosarabic	utf-8	kitAbuN \\307\\341	6b69744162754e20efba8defbb93
+haskell	utf-8	cp864	اِقرَأ الدَّرسَ ١٢٣ پ	275042314e232027442f4ef131334e20b1b2b3207e
+haskell	cp864	utf-8	kitAbuN \\307\\341	6b69744162754e20efba8defbb93
+haskell	utf-8	dosfarsi	اِقرَأ الدَّرسَ ١٢٣ پ	275042314e232027442f4e5131334e20616263207e
+haskell	dosfarsi	utf-8	kitAbuN \\307\\341	6b69744162754e20efae84efbb95
+haskell	utf-8	cp1006	اِقرَأ الدَّرسَ ١٢٣ پ	275042314e232027442f4e5131334e20616263207e
+haskell	cp1006	utf-8	kitAbuN \\307\\341	6b69744162754e20efae84efbb95
+haskell	utf-8	asmo449	اِقرَأ الدَّرسَ ١٢٣ پ	407062516e432040644f6e7151536e20313233207e
+haskell	asmo449	utf-8	kitAbuN \\307\\341	d98bd989d991d98cd8a1d982d991d98dd8ae20c387c3a1
+haskell	utf-8	isiri3342	اِقرَأ الدَّرسَ ١٢٣ پ	c1f1d9cdf0f8a0c1dccbf0f6cdd0f0a0616263a0c4
+haskell	isiri3342	utf-8	kitAbuN \\307\\341	6b69744162754e20d8acdb8c
+haskell	utf-8	utf-8	اِقرَأ الدَّرسَ ١٢٣ پ	d8a7d990d982d8b1d98ed8a320d8a7d984d8afd98ed991d8b1d8b3d98e20d9a1d9a2d9a320d9be
+haskell	utf-8	utf-8	kitAbuN \\307\\341	6b69744162754e20c7a1
