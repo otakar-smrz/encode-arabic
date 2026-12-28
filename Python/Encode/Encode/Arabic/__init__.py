@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 """Encode Arabic"""
 
@@ -12,7 +12,9 @@ __homepage__  = "https://github.com/otakar-smrz/encode-arabic"
 import subprocess
 import codecs
 
-def arabic(code, mode, text="", *opts):
+def arabic(code, mode, text=b"", *opts):
+    if isinstance(text, str):
+        text = text.encode('utf-8')
     arabic = subprocess.Popen([code, mode] + list(opts),
                               stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE)
@@ -20,7 +22,7 @@ def arabic(code, mode, text="", *opts):
     return data
 
 def encode(mode, text, *opts):
-    return arabic('encode', mode, text.encode('utf-8'), *opts)
+    return arabic('encode', mode, text, *opts)
 
 def decode(mode, text, *opts):
     return arabic('decode', mode, text, *opts).decode('utf-8')

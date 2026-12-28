@@ -14,6 +14,8 @@ If `cabal update` reports that `root.json does not have enough signatures`, your
     touch /tmp/no-hackage
     CABAL_CONFIG=/tmp/no-hackage cabal install
 
+The REST API below also needs `libghc-aeson-dev libghc-servant-server-dev libghc-scotty-dev`.
+
 ## Commands and aliases
 
 The program is `encode-arabic`, with sub-commands:
@@ -34,6 +36,32 @@ together with an executable in [Encode.cabal](Encode.cabal):
         import:             program
         main-is:            Main.hs
         ghc-options:        -main-is Main.tex2tim
+
+## REST API
+
+`encode-arabic-server` offers the same commands on the web. It is not installed by default, because it needs web libraries:
+
+    cabal install --flags=server exe:encode-arabic-server
+    encode-arabic-server --port 3000
+
+[Main/API.hs](Main/API.hs) contains it twice, for comparison: with [Servant](https://docs.servant.dev) and with [Scotty](https://hackage.haskell.org/package/scotty). Both give the same results, only under different prefixes:
+
+    curl 'http://127.0.0.1:3000/servant/api/v1/recode/tex/tim?text=kitAbuN'
+    curl 'http://127.0.0.1:3000/scotty/api/v1/recode/tex/tim?text=kitAbuN'
+
+| Address, after `/servant/api/v1` or `/scotty/api/v1` | Result |
+|---|---|
+| `/` | the list of these addresses |
+| `/encodings` | the names of the encodings |
+| `/encode/ENCODING?text=` | the text in the encoding |
+| `/decode/ENCODING?text=` | the text read from the encoding |
+| `/recode/ENCODING/ENCODING?text=` | read the first, write the second |
+
+`&lines`, `&prefix=` and `&suffix=` work like the options of the command line. The response is `{"status":200,"result":"..."}`, or the status 400 or 404 and a `reason`.
+
+JSON contains characters only, not bytes. In encodings like `cp1256`, each character from U+0000 to U+00FF stands for one byte. A character that is missing in such an encoding stays as it is.
+
+## If a name is taken
 
 If a name is taken on your system, install only what you need, such as `cabal install exe:encode-arabic`, or change the name in `Encode.cabal`.
 

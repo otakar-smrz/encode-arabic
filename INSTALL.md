@@ -38,5 +38,9 @@ nginx:
 
 Run the update monthly, by hand or from cron: it also brings the security updates of the system inside the container.
 
+The REST API answers under `/encode/servant/api/v1/` and `/encode/scotty/api/v1/`. It runs as a second service, `api`,
+which needs about 50 MB of memory. If it is not wanted, delete its part of `compose.yaml` and run
+`sudo docker compose up -d --remove-orphans`. If you installed version 1.4.0 or older, download `compose.yaml` again to get it.
+
 Settings go to a file `.env` next to `compose.yaml`: `BIND=127.0.0.1:9000` changes the port, and `VERSION=<tag>` pins
 a release or returns to an earlier one.

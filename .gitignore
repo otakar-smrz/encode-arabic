@@ -5,3 +5,4 @@ Perl/Encode/blib/
 Perl/Encode/MYMETA.*
 *.egg-info/
 Python/Encode/build/
+__pycache__/
