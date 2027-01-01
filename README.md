@@ -8,10 +8,18 @@
 
 ## Run it
 
-The web interface and the command-line tools come as one container image, see [INSTALL](INSTALL.md):
+There is nothing to compile. GitHub builds and tests everything and publishes it as one [container image](https://github.com/otakar-smrz/encode-arabic/pkgs/container/encode-arabic). You need Docker and one small file, see [INSTALL](INSTALL.md), also for Windows.
 
-    docker compose -f deploy/compose.yaml up -d
-    echo "iqra' ad-darsa" | docker run --rm -i ghcr.io/otakar-smrz/encode-arabic encode-arabic recode tex buckwalter
+The web interface, then at <http://127.0.0.1:8081/cgi-bin/encode/index.fcgi>:
+
+    curl -fO https://raw.githubusercontent.com/otakar-smrz/encode-arabic/master/deploy/compose.yaml
+    docker compose up -d
+
+The command line:
+
+    curl -fO https://raw.githubusercontent.com/otakar-smrz/encode-arabic/master/deploy/encode-arabic
+    chmod +x encode-arabic
+    echo "iqra' ad-darsa" | ./encode-arabic recode tex buckwalter
 
 The conversions are also available as a REST API, see [Haskell/Encode](Haskell/Encode#rest-api):
 

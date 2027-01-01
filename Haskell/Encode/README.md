@@ -1,7 +1,7 @@
 Installing Encode Arabic
 ========================
 
-You need [GHC](https://www.haskell.org/ghc/) and [Cabal](https://www.haskell.org/cabal/) (tested with GHC 9.4.7 and Cabal 3.8, as in Ubuntu 24.04). In this directory, run:
+To just use the programs, you need not compile anything, see [INSTALL](../../INSTALL.md). To build them from source, you need [GHC](https://www.haskell.org/ghc/) and [Cabal](https://www.haskell.org/cabal/) (tested with GHC 9.4.7 and Cabal 3.8, as in Ubuntu 24.04). In this directory, run:
 
     cabal update
     cabal install

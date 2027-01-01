@@ -1,0 +1,3 @@
+#!/bin/sh
+# The command encode-arabic for Linux and macOS, run from the published image. See INSTALL.md.
+exec docker run --rm -i --network none ghcr.io/otakar-smrz/encode-arabic encode-arabic "$@"
