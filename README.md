@@ -13,6 +13,10 @@ The web interface and the command-line tools come as one container image, see [I
     docker compose -f deploy/compose.yaml up -d
     echo "iqra' ad-darsa" | docker run --rm -i ghcr.io/otakar-smrz/encode-arabic encode-arabic recode tex buckwalter
 
+The conversions are also available as a REST API, see [Haskell/Encode](Haskell/Encode#rest-api):
+
+    curl 'http://127.0.0.1:8081/encode/servant/api/recode/tex/buckwalter?text=kitAbuN'
+
 The implementation accompanies published work and is kept stable. Ideas for changing it are collected in [IMPROVEMENTS](IMPROVEMENTS.md).
 
 ## New things

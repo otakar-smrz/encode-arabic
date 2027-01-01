@@ -1,6 +1,6 @@
 cabal-version:      2.4
 name:               Encode
-version:            1.4.0
+version:            1.4.1
 license:            GPL-3.0-or-later
 license-file:       LICENSE
 extra-source-files: README.md, README.ipynb
@@ -120,3 +120,22 @@ executable decode
     import:             program
     main-is:            Main.hs
     ghc-options:        -main-is Main.decode
+
+-- the REST API, see Main/API.hs, built only with: cabal install --flags=server
+
+flag server
+    description:        Build encode-arabic-server, which needs web libraries
+    default:            False
+    manual:             True
+
+executable encode-arabic-server
+    import:             program
+    main-is:            API.hs
+    ghc-options:        -main-is API.main -threaded "-with-rtsopts=-M512m"
+
+    if flag(server)
+        build-depends:  aeson, bytestring, http-types, text, wai, warp,
+                        servant-server >= 0.19 && < 1,
+                        scotty >= 0.12 && < 0.20
+    else
+        buildable:      False

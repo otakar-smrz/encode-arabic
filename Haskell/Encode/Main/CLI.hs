@@ -13,7 +13,15 @@
 -- "Encode.Arabic" "Encode.Mapper" "Encode.Unicode"
 
 
-module CLI (encodeCommand, decodeCommand, recodeCommand, encodingsCommand) where
+module CLI (
+
+        encodeCommand, decodeCommand, recodeCommand, encodingsCommand,
+
+        -- * Also used by "API"
+
+        Codec (..), codecs, findCodec, apply
+
+    ) where
 
 
 import Encode
@@ -51,11 +59,14 @@ encodingsCommand = pure (mapM_ (putStrLn . fst) codecs)
 
 encoding :: Parser Codec
 
-encoding = argument (eitherReader find) (metavar "ENCODING" <> value (bytes UTF) <> completeWith (map fst codecs))
+encoding = argument (eitherReader findCodec) (metavar "ENCODING" <> value unicode <> completeWith (map fst codecs))
 
-    where find name = maybe (Left (unknown name)) Right (lookup (map toLower name) codecs)
 
-          unknown name = "unknown encoding '" ++ name ++ "', see: encode-arabic encodings"
+findCodec :: String -> Either String Codec
+
+findCodec name = maybe (Left unknown) Right (lookup (map toLower name) codecs)
+
+    where unknown = "unknown encoding '" ++ name ++ "', see: encode-arabic encodings"
 
 
 -- | The options shared by the conversions, and what they do with the conversion function.
@@ -78,38 +89,54 @@ filterInput = run
             hSetBuffering stdin  LineBuffering
             hSetBuffering stdout LineBuffering
 
-            let whole = recode . (prefix ++) . (++ suffix)
+            interact (apply byLines prefix suffix recode)
 
-            interact (if byLines then unlines . map whole . lines else whole)
+
+-- | Convert the text as a whole or line by line, with the prefix and the suffix around it.
+
+apply :: Bool -> String -> String -> (String -> String) -> String -> String
+
+apply byLines prefix suffix recode
+
+    | byLines   = unlines . map whole . lines
+    | otherwise = whole
+
+    where whole = recode . (prefix ++) . (++ suffix)
 
 
 -- | How to write and read one encoding, given as a string of its characters or bytes.
 
 data Codec = Codec { encoder :: [UPoint] -> String,
-                     decoder :: String -> [UPoint] }
+                     decoder :: String -> [UPoint],
+                     binary  :: Bool }                  -- ^ whether the string is other than UTF-8
 
 
 -- | Notations are texts of their own, and are therefore stored in UTF-8.
 
 notation :: Encoding e => e -> Codec
 
-notation e = Codec (encode UTF . decode UCS . encode e) (decode e . encode UCS . decode UTF)
+notation e = Codec (encode UTF . decode UCS . encode e) (decode e . encode UCS . decode UTF) False
 
 
 -- | The other encodings map characters to bytes directly.
 
 bytes :: Encoding e => e -> Codec
 
-bytes e = Codec (encode e) (decode e)
+bytes e = Codec (encode e) (decode e) True
+
+
+unicode :: Codec
+
+unicode = (bytes UTF) { binary = False }
 
 
 -- | The encodings by their names, which are accepted in any letter case.
 
 codecs :: [(String, Codec)]
 
-codecs = [  ("utf-8",           bytes UTF),
-            ("utf8",            bytes UTF),
-            ("utf",             bytes UTF),
+codecs = [  ("utf-8",           unicode),
+            ("utf8",            unicode),
+            ("utf",             unicode),
 
             ("arabtex",         notation ArabTeX),
             ("lagally",         notation Lagally),

@@ -3,14 +3,15 @@
 
 FROM ubuntu:24.04 AS build
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-        ghc cabal-install libghc-mtl-dev libghc-optparse-applicative-dev
+        ghc cabal-install libghc-mtl-dev libghc-optparse-applicative-dev \
+        libghc-aeson-dev libghc-servant-server-dev libghc-scotty-dev
 WORKDIR /src
 COPY Haskell/Encode Haskell/Encode
 ENV CABAL_CONFIG=/etc/cabal-none
 RUN cd Haskell/Encode \
  && mkdir -p /out && touch /etc/cabal-none \
- && cabal build --offline exes \
- && for x in encode-arabic encode decode; do cp "$(cabal list-bin --offline exe:$x)" /out/; done \
+ && cabal build --offline --flags=server exes \
+ && for x in encode-arabic encode decode encode-arabic-server; do cp "$(cabal list-bin --offline --flags=server exe:$x)" /out/; done \
  && strip /out/*
 
 FROM ubuntu:24.04 AS runtime
@@ -29,9 +30,11 @@ COPY deploy/apache.conf /etc/apache2/encode.conf
 
 # The build fails here if any output differs from the recorded behaviour
 FROM runtime AS test
+RUN apt-get update && apt-get install -y --no-install-recommends python3-minimal libpython3-stdlib
+COPY Python/Encode /t/Python
 COPY Perl/Encode/t /t/t
 COPY tests /t/tests
-RUN cd /t && prove -r t && sh tests/golden.sh && touch /passed
+RUN cd /t && prove -r t && sh tests/golden.sh && prove tests/api.t && python3 tests/python.py Python && touch /passed
 
 FROM runtime
 COPY --from=test /passed /etc/encode-tests-passed

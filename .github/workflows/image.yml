@@ -18,13 +18,16 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - name: Build (runs the Perl tests and the golden test)
+      - name: Build (runs the Perl tests, the golden test and the tests of the API)
         run: docker build --pull -t ghcr.io/${{ github.repository }}:latest .
       - name: Start it as an administrator would
         run: |
           docker compose -f deploy/compose.yaml up -d --pull never --wait
           curl -fsS --data-urlencode "text=iqra'" -d 'decode=ArabTeX' \
             http://127.0.0.1:8081/cgi-bin/encode/index.fcgi | grep -q AiqraO
+          for variant in servant scotty; do
+            curl -fsS "http://127.0.0.1:8081/encode/$variant/api/recode/tex/tim?text=iqra'" | grep -q AiqraO
+          done
       - name: Publish
         if: github.event_name != 'pull_request'
         env:
